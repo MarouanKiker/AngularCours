@@ -1,0 +1,20 @@
+<div class="blue_theme light-theme" autosize autoFocus dir="ltr">
+  <app-header [showToggle]="!isOver" (toggleMobileNav)="sidenav.toggle()"></app-header>
+
+  <mat-sidenav-container class="mainWrapper">
+    <mat-sidenav #leftsidenav [mode]="isOver ? 'over' : 'side'" [opened]="!isOver"
+      (openedChange)="onSidenavOpenedChange($event)" (closedStart)="onSidenavClosedStart()"
+      class="sidebarNav" style="width: 260px;">
+    </mat-sidenav>
+
+    <mat-sidenav-content class="contentWrapper" #content>
+      <main class="pageWrapper">
+        <router-outlet></router-outlet>
+      </main>
+
+      <footer class="p-16 p-t-8 p-b-30 text-center">
+        2026 - Ma Boutique Angular
+      </footer>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

@@ -1,0 +1,43 @@
+<mat-card class="cardWithShadow">
+  <mat-card-content>
+    <mat-card-title>Catalogue des Produits</mat-card-title>
+    <mat-card-subtitle>Découvrez nos articles disponibles</mat-card-subtitle>
+
+    <div class="row m-t-20">
+      @for (produit of produits; track produit.id) {
+        <div class="col-sm-6 col-lg-3 m-b-20">
+          <mat-card class="cardWithShadow overflow-hidden">
+            <img mat-card-image [src]="produit.image" [alt]="produit.nom" class="w-100" />
+            <mat-card-content class="p-16">
+              <h5 class="f-s-16 f-w-600 m-b-4">{{ produit.nom }}</h5>
+              <p class="f-s-14 text-muted m-b-12">{{ produit.prix }} €</p>
+              <button mat-flat-button color="primary" class="w-100" (click)="panier.ajouter(produit.nom)">
+                Ajouter au panier
+              </button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      }
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card class="cardWithShadow m-t-20">
+  <mat-card-content>
+    <mat-card-title>Mon Panier ({{ panier.articles.length }})</mat-card-title>
+
+    @if (panier.articles.length === 0) {
+      <p class="text-muted f-s-14 m-t-12">Panier vide pour l'instant</p>
+    }
+
+    @for (article of panier.articles; track $index) {
+      <div class="m-t-8 f-s-14">🛒 {{ article }}</div>
+    }
+
+    @if (panier.articles.length > 0) {
+      <button mat-stroked-button color="warn" class="m-t-16" (click)="panier.vider()">
+        Vider le panier
+      </button>
+    }
+  </mat-card-content>
+</mat-card>
